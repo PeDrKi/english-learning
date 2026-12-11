@@ -1,0 +1,43 @@
+name: CI
+
+# Chạy kiểm tra tự động mỗi khi có push hoặc pull request vào nhánh main — mục tiêu là bắt lỗi
+# (lint hỏng, test đỏ, build gãy) TRƯỚC khi merge, độc lập với pre-commit hook chạy trên máy dev
+# (máy dev có thể bị bỏ qua bằng --no-verify, CI thì không).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    # Workflow này giả định package.json nằm ngay tại gốc repo (tức là bạn `git init` ngay
+    # trong thư mục tuvung-react rồi push lên GitHub). Nếu bạn đặt project trong 1 thư mục con
+    # của repo, thêm `defaults: { run: { working-directory: <tên-thư-mục-con> } }` và sửa
+    # `cache-dependency-path` bên dưới cho khớp.
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Cài dependencies (bản khớp package-lock.json)
+        run: npm ci
+
+      - name: Kiểm tra format (Prettier)
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build

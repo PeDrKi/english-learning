@@ -1,0 +1,2 @@
+# App 1 trang (SPA): mọi đường dẫn (VD /words, /decks) đều trả về index.html để React tự dựng màn.
+/* /index.html 200

@@ -1,0 +1,186 @@
+/* ============================================================
+   Chuyển động của app — gom về MỘT chỗ để nhịp điệu thống nhất.
+
+   Nguyên tắc:
+   • Chuyển động phục vụ việc học: báo "vừa có gì đổi" (màn mới, thẻ mới, đúng/sai, đạt mục tiêu),
+     không trang trí. Nhanh (150–350ms) để không bắt người đang tranh thủ học phải chờ.
+   • Chỉ animate `transform` và `opacity` (trình duyệt xử lý trên GPU, không tính lại bố cục) —
+     mượt cả trên điện thoại yếu.
+   • Keyframe chỉ khai trạng thái ĐẦU; trạng thái cuối là trạng thái tự nhiên của phần tử, và
+     fill-mode `backwards` (không phải `both`) → xong animation thì không còn ghi đè gì, hiệu ứng
+     hover/bấm của phần tử vẫn chạy; animation không chạy được thì nội dung vẫn hiện đúng.
+   • Người bật "Giảm chuyển động" trong hệ điều hành: tắt toàn bộ (khối cuối file).
+
+   Dùng trong JSX qua hằng ở src/lib/motion.js, không gõ tay tên class.
+   ============================================================ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* vào nhanh, dừng êm */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* nảy nhẹ quá đích rồi về */
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+  --motion-slow: 420ms;
+  --stagger-step: 35ms;
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes motion-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+/* Đúng: phồng nhẹ 1 nhịp. */
+@keyframes motion-correct {
+  40% {
+    transform: scale(1.03);
+  }
+}
+/* Sai: lắc ngang ngắn, biên độ nhỏ dần. */
+@keyframes motion-shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+/* Ăn mừng: rơi vào, nảy, lắc nhẹ. */
+@keyframes motion-celebrate {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  75% {
+    transform: scale(0.94) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+/* Vòng sáng toả ra 1 lần quanh phần tử vừa đạt mốc (mục tiêu ngày). */
+@keyframes motion-glow {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+/* Cột/thanh lớn dần từ gốc. */
+@keyframes motion-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes motion-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@layer components {
+  .motion-enter {
+    animation: motion-enter var(--motion-base) var(--ease-out) backwards;
+  }
+  .motion-fade {
+    animation: motion-fade var(--motion-base) ease-out backwards;
+  }
+  .motion-pop {
+    animation: motion-pop var(--motion-base) var(--ease-spring) backwards;
+  }
+  .motion-card-in {
+    animation: motion-card-in 300ms var(--ease-out) backwards;
+  }
+  .motion-correct {
+    animation: motion-correct 320ms var(--ease-out);
+  }
+  .motion-shake {
+    animation: motion-shake 340ms ease-in-out;
+  }
+  .motion-celebrate {
+    animation: motion-celebrate 620ms var(--ease-out) backwards;
+    transform-origin: 50% 80%;
+  }
+  .motion-glow {
+    animation: motion-glow 900ms ease-out;
+  }
+  .motion-grow-y {
+    transform-origin: bottom;
+    animation: motion-grow-y var(--motion-slow) var(--ease-out) backwards;
+  }
+  .motion-grow-x {
+    transform-origin: left;
+    animation: motion-grow-x var(--motion-slow) var(--ease-out) backwards;
+  }
+
+  /* Danh sách hiện dần từng dòng. Chỉ 8 phần tử đầu có độ trễ tăng dần; phần còn lại vào cùng lúc
+     với phần tử thứ 8 — danh sách 200 dòng không bắt người dùng chờ 7 giây. */
+  .motion-stagger > * {
+    animation: motion-enter var(--motion-base) var(--ease-out) backwards;
+    animation-delay: calc(var(--stagger-step) * 7);
+  }
+  .motion-stagger > :nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .motion-stagger > :nth-child(2) {
+    animation-delay: calc(var(--stagger-step) * 1);
+  }
+  .motion-stagger > :nth-child(3) {
+    animation-delay: calc(var(--stagger-step) * 2);
+  }
+  .motion-stagger > :nth-child(4) {
+    animation-delay: calc(var(--stagger-step) * 3);
+  }
+  .motion-stagger > :nth-child(5) {
+    animation-delay: calc(var(--stagger-step) * 4);
+  }
+  .motion-stagger > :nth-child(6) {
+    animation-delay: calc(var(--stagger-step) * 5);
+  }
+  .motion-stagger > :nth-child(7) {
+    animation-delay: calc(var(--stagger-step) * 6);
+  }
+}
+
+/* Tôn trọng "Giảm chuyển động": nội dung hiện ngay ở trạng thái cuối. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .motion-fade,
+  .motion-pop,
+  .motion-card-in,
+  .motion-correct,
+  .motion-shake,
+  .motion-celebrate,
+  .motion-glow,
+  .motion-grow-y,
+  .motion-grow-x,
+  .motion-stagger > * {
+    animation: none !important;
+  }
+}

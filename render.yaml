@@ -1,0 +1,130 @@
+# Blueprint Render cho app Từ Vựng: BE (tuvung-api) + FE (tuvung-react) trong cùng 1 repo.
+# Database KHÔNG tạo ở đây: dùng Neon (gói miễn phí không hết hạn) — Postgres miễn phí của
+# Render bị xoá sau 30 ngày. Hướng dẫn đầy đủ: DEPLOY.md.
+#
+# Các biến `sync: false` được Render hỏi ở lần tạo Blueprint đầu tiên; sau đó sửa trong
+# Dashboard (Environment), không bị file này ghi đè.
+
+services:
+  # ---------------- Backend ----------------
+  - type: web
+    name: tuvung-api
+    runtime: node
+    region: singapore # gần Việt Nam nhất; nên chọn Neon cùng vùng (AWS Singapore)
+    plan: free # $7/tháng (starter) để không bị "ngủ" sau 15 phút không có truy cập
+    rootDir: tuvung-api
+    buildCommand: npm ci --omit=dev
+    # Gói free không có pre-deploy command → migrate ngay lúc khởi động (có khoá, chạy lại an toàn).
+    startCommand: npm run start:render
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL # connection string TRỰC TIẾP của Neon (không có "-pooler")
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS # URL của FE, VD https://tuvung-web.onrender.com
+        sync: false
+      - key: APP_URL # URL của FE — dùng trong link đặt lại mật khẩu
+        sync: false
+      # none: bắt buộc khi FE/BE ở 2 địa chỉ *.onrender.com khác nhau (khác "site").
+      # Đổi thành lax sau khi gắn tên miền riêng cùng 1 site (app.x.com + api.x.com).
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: MAIL_DRIVER # gói free của Render chặn cổng SMTP → gửi qua HTTP API của Resend
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM # VD "Từ Vựng <no-reply@tenmien.com>" (tên miền đã xác minh trên Resend)
+        sync: false
+      # Nhắc học (Web Push). Tạo 1 lần bằng:
+      #   node -e "console.log(require('web-push').generateVAPIDKeys())"
+      # Thiếu khoá thì tính năng tự tắt, app vẫn chạy bình thường. ĐỪNG đổi khoá sau khi đã có
+      # người bật nhắc: mọi đăng ký cũ sẽ chết và họ phải tự bật lại.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT # VD mailto:ban@tenmien.com
+        sync: false
+
+  # ---------------- Cron: nhắc học hằng ngày ----------------
+  # Chạy mỗi giờ, nhưng mỗi người chỉ được nhắc vào ĐÚNG GIỜ HỌ CHỌN theo múi giờ của họ, và chỉ
+  # khi hôm đó chưa học + còn thẻ đến hạn (xem tuvung-api/src/jobs/sendReminders.js).
+  # Gói free của Render không có cron job → cron là dịch vụ TRẢ PHÍ. Chưa muốn trả tiền thì bỏ
+  # khối này và chạy `npm run reminders` theo giờ từ một máy khác (hoặc một dịch vụ cron miễn phí).
+  - type: cron
+    name: tuvung-reminders
+    runtime: node
+    region: singapore
+    plan: starter
+    rootDir: tuvung-api
+    schedule: '0 * * * *' # đầu mỗi giờ (UTC) — việc tự lọc ai đang đúng giờ địa phương
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run reminders
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET # config.js yêu cầu, dù việc gửi nhắc không dùng tới
+        generateValue: true
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+
+  # ---------------- Frontend (static site, miễn phí, CDN) ----------------
+  - type: web
+    name: tuvung-web
+    runtime: static
+    rootDir: tuvung-react
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: VITE_API_URL # URL của BE, VD https://tuvung-api.onrender.com — đổi xong phải build lại
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      # Content-Security-Policy: lớp chặn XSS thứ hai (React đã tự escape nội dung). Quan trọng
+      # nhất là `script-src 'self'`: chỉ chạy script do chính site này phục vụ, script bị chèn
+      # vào trang (inline hay từ domain lạ) đều bị trình duyệt chặn — nên không đánh cắp được
+      # access token đang nằm trong bộ nhớ.
+      #   • style-src cần 'unsafe-inline' vì React gắn style trực tiếp lên phần tử (style={...}).
+      #   • connect-src https: — gọi BE (VITE_API_URL, mỗi nơi deploy một khác) và API tra từ điển.
+      #   • media-src https: — file phát âm của từ nằm ở domain ngoài.
+      # Sửa index.html/thêm thư viện tải tài nguyên ngoài thì nhớ cập nhật dòng này; trang trắng
+      # sau khi deploy → mở Console của trình duyệt xem dòng nào bị CSP chặn.
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; media-src https: data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      # File có hash trong tên → cache vĩnh viễn; index.html + service worker → luôn kiểm tra bản mới
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache

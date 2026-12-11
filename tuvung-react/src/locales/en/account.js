@@ -1,0 +1,55 @@
+export default {
+  title: 'Account',
+  profile: {
+    heading: 'Display name',
+    label: 'Your name',
+    hint: 'Shown in the sidebar and in groups instead of your email. Up to {{max}} characters; leave empty to use your email.',
+    submit: 'Save name',
+    saved: 'Display name saved.',
+  },
+  password: {
+    heading: 'Change password',
+    current: 'Current password',
+    new: 'New password',
+    minHint: 'At least {{min}} characters.',
+    confirm: 'Confirm new password',
+    submit: 'Change password',
+    tooShort: 'Your new password needs at least {{min}} characters.',
+    mismatch: "The two new passwords don't match.",
+    changed: 'Password changed. Your other devices have been signed out.',
+  },
+  sessions: {
+    heading: 'Signed-in devices',
+    loadFailed: "Couldn't load your devices: {{message}}",
+    thisDevice: 'This device',
+    activity: 'Signed in {{signedIn}} · Last active {{lastActive}}',
+    signOut: 'Sign out',
+    signOutOthers: 'Sign out all other devices',
+    delayNote: "A device you've just signed out may keep working for up to 15 minutes before it has to sign in again.",
+    revokeFailed: "Couldn't sign out the device: {{message}}",
+    revoked: 'That device has been signed out.',
+    revokedOthers: 'Your other devices have been signed out.',
+    othersConfirm: {
+      title: 'Sign out other devices?',
+      text: 'Every other device signed in to this account will have to sign in again. This device stays signed in.',
+      ok: 'Sign out other devices',
+    },
+  },
+  delete: {
+    heading: 'Delete account',
+    description:
+      'Permanently delete your account and all your personal data. Topics and words you added to groups stay with those groups. Make a backup first (Topics tab).',
+    open: 'Delete account…',
+    passwordLabel: 'Enter your password to confirm',
+    submit: 'Delete permanently',
+    confirm: {
+      title: 'Permanently delete your account?',
+      text: 'All your personal topics, vocabulary, phrases and study progress will be deleted and CANNOT be recovered.',
+      ok: 'Delete account',
+    },
+  },
+  device: {
+    unknown: 'Unknown device',
+    browserOnSystem: '{{browser}} on {{system}}',
+  },
+}

@@ -1,0 +1,41 @@
+// Thanh điều hướng (Rail).
+export default {
+  label: 'Điều hướng chính',
+  sections: {
+    practice: 'Luyện tập',
+    library: 'Thư viện',
+    community: 'Cộng đồng',
+  },
+  tabs: {
+    study: 'Học',
+    quiz: 'Quiz',
+    match: 'Ghép thẻ',
+    spelling: 'Chính tả',
+    ipa: 'IPA',
+    tenses: '12 Thì',
+    stats: 'Thống kê',
+    list: 'Từ vựng',
+    add: 'Thêm từ',
+    phrases: 'Câu giao tiếp',
+    collocations: 'Collocations',
+    reading: 'Đọc & ghi chú',
+    decks: 'Chủ đề',
+    groups: 'Nhóm',
+    explore: 'Khám phá',
+    smart: 'Lịch ôn thông minh',
+    admin: 'Quản trị',
+  },
+  more: 'Khác',
+  dueBadge_other: '{{count}} lượt ôn cần làm',
+  communityBadge_other: '{{count}} thông báo cộng đồng mới',
+  account: 'Tài khoản',
+  signOut: 'Đăng xuất',
+  signOutConfirm: {
+    title: 'Đăng xuất?',
+    text: 'Bạn sẽ cần đăng nhập lại để tiếp tục học.',
+    unsyncedText_other:
+      'Còn {{count}} kết quả học chưa đồng bộ lên máy chủ — đăng xuất bây giờ sẽ MẤT các kết quả này. Hãy kết nối mạng và chờ đồng bộ xong trước.',
+    confirm: 'Đăng xuất',
+    confirmUnsynced: 'Vẫn đăng xuất',
+  },
+}

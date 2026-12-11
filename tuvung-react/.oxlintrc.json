@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc", "jsx-a11y"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+
+    // Context value object (VD <XContext.Provider value={{...}}>) tạo mới mỗi lần render sẽ
+    // khiến MỌI consumer re-render theo dù dữ liệu thật sự dùng không đổi — bọc value trong
+    // useMemo() (và các hàm bên trong bằng useCallback()) để tránh lãng phí này. Xem
+    // src/contexts/*.jsx để biết mẫu áp dụng.
+    "react/jsx-no-constructed-context-values": "error",
+    // "warn" chứ không "error" — index làm key hợp lệ cho danh sách KHÔNG có id ổn định và
+    // không tự sắp xếp lại (VD khung xương skeleton, xem trước 1 danh sách tĩnh) — vẫn cần
+    // xét từng chỗ, không cấm tuyệt đối.
+    "react/no-array-index-key": "warn",
+
+    // <label> đúng chuẩn chỉ nên dùng khi gắn với 1 control cụ thể (htmlFor, hoặc bọc quanh
+    // input) — dùng cho tiêu đề nhóm nút (role="group") là sai ngữ nghĩa, nên bật "error".
+    "jsx-a11y/label-has-associated-control": "error",
+    // "warn" — cả 3 rule dưới đây có false positive đã biết trong app này (lớp phủ modal bấm ra
+    // ngoài để đóng, role="tablist" theo đúng mẫu ARIA Authoring Practices, flashcard có phím tắt
+    // toàn trang xử lý riêng) — đã ghi chú `eslint-disable-next-line` ngay tại từng chỗ đó kèm lý
+    // do; bật "warn" (không "off") để vẫn bắt được trường hợp MỚI phát sinh sau này.
+    "jsx-a11y/no-static-element-interactions": "warn",
+    "jsx-a11y/interactive-supports-focus": "warn",
+    "jsx-a11y/click-events-have-key-events": "warn",
+
+    // TẮT hẳn: rule này gợi ý đổi role="dialog"/"table"/"status"... sang thẻ HTML gốc tương ứng
+    // (<dialog>, <table>...), nhưng <dialog> có hành vi trình duyệt riêng (showModal(), tự có
+    // ::backdrop, tự đóng bằng Escape) sẽ ĐỤNG với useModalA11y.js (hook bẫy Tab/Escape/focus tự
+    // viết) nếu áp dụng máy móc — rủi ro hành vi trùng lặp/xung đột cao hơn giá trị mang lại.
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "overrides": [
+    {
+      // Component shadcn/ui xuất kèm hằng `…Variants` (cva) cạnh component — đúng mẫu của shadcn.
+      "files": ["src/components/ui/**"],
+      "rules": { "react/only-export-components": "off" }
+    }
+  ]
+}

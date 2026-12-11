@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Phiên bản "maskable" của icon.svg — nền đặc kín mép (không bo góc riêng, hệ điều hành sẽ tự
+       cắt theo hình dạng của nó: tròn, vuông bo, giọt nước...), nội dung (thẻ bài + chữ A) được
+       thu nhỏ ~72% và giữ giữa tâm để luôn nằm trong "vùng an toàn" (an toàn = hình tròn đường
+       kính 80% kích thước icon theo chuẩn maskable icon) — tránh bị cắt mất góc thẻ khi hệ điều
+       hành áp mặt nạ hình tròn/bo góc riêng của nó. Xem thêm: manifest.json (purpose "maskable"). -->
+  <rect width="512" height="512" fill="#14213D"/>
+  <g transform="translate(256,256) scale(0.72) translate(-256,-256)">
+    <rect x="128" y="96" width="256" height="320" rx="10" fill="#F6F1E4"/>
+    <rect x="128" y="96" width="256" height="320" rx="10" fill="none" stroke="#C9A15E" stroke-width="6"/>
+    <line x1="160" y1="150" x2="352" y2="150" stroke="#14213D" stroke-width="8" stroke-linecap="round"/>
+    <line x1="160" y1="190" x2="320" y2="190" stroke="#9AA5C1" stroke-width="8" stroke-linecap="round"/>
+    <line x1="160" y1="230" x2="336" y2="230" stroke="#9AA5C1" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="256" cy="320" r="56" fill="#C9A15E"/>
+    <text x="256" y="340" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#14213D" text-anchor="middle">A</text>
+  </g>
+</svg>

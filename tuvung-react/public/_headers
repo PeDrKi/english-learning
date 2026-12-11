@@ -1,0 +1,18 @@
+# Header bảo mật và cache cho Cloudflare Pages (cùng nội dung với khối headers trong render.yaml).
+# Giải thích từng dòng Content-Security-Policy: xem render.yaml. Lúc build, `connect-src ... https:`
+# được thay bằng đúng địa chỉ API + từ điển (plugin cspConnectSrc trong vite.config.js).
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; media-src https: data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# File có hash trong tên → cache vĩnh viễn; index.html + service worker → luôn kiểm tra bản mới.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache

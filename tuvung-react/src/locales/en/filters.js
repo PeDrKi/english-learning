@@ -1,0 +1,15 @@
+export default {
+  toggle: 'Filters',
+  toggleActive: 'Filters ({{count}})',
+  topic: 'Topic',
+  tag: 'Tag',
+  allTopics: 'All topics',
+  allTags: 'All tags',
+  byTopic: 'Filter by topic',
+  byTag: 'Filter by tag',
+  uncategorized: 'Uncategorised',
+  personal: 'Personal',
+  groupNamed: 'Group: {{name}}',
+  wholeChapter: 'Whole topic: {{name}}',
+  noChapter: 'No topic',
+}

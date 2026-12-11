@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+coverage
+.wrangler/
+*.log
+ban-xuat/
+test-results/
+playwright-report/
+.runtime/
+deploy/cau-hinh.json

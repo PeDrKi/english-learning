@@ -1,0 +1,83 @@
+// "Lịch ôn thông minh": thông báo giới thiệu, mục trong Cài đặt, trang giới thiệu, tiến độ ở Thống kê.
+// Lời lẽ phải TRUNG THỰC: hiện mới đang THU THẬP dữ liệu, chưa có lịch ôn riêng nào đang chạy.
+export default {
+  name: 'Lịch ôn thông minh',
+  newBadge: 'Mới',
+  notice: {
+    title: 'Có gì mới: Lịch ôn thông minh',
+    text: 'Để lịch ôn ngày càng sát với trí nhớ của bạn, app ghi lại lịch sử ôn tập (điểm bạn tự chấm, thời gian trả lời, đáp án sai). Dữ liệu dùng để cải thiện lịch ôn đã được ẩn danh — không có từ vựng, email hay tên của bạn.',
+    off: 'Bạn có thể tắt bất cứ lúc nào trong Cài đặt → Lịch ôn thông minh.',
+    honest: 'Hiện app đang thu thập dữ liệu; lịch ôn riêng cho từng người chưa được bật.',
+    ok: 'Đã hiểu',
+    more: 'Tìm hiểu thêm',
+  },
+  settings: {
+    title: 'Lịch ôn thông minh',
+    toggle: 'Dùng lịch sử ôn của tôi (đã ẩn danh) để cải thiện lịch ôn',
+    on: 'Đang bật — lượt ôn của bạn được ghi kèm thời gian trả lời và đáp án sai.',
+    off: 'Đang tắt — lượt ôn vẫn được ghi để tính chuỗi ngày học, nhưng không ghi thêm thời gian trả lời / đáp án sai và không được dùng để cải thiện lịch ôn.',
+    used: 'Được dùng: điểm bạn chấm, chiều học, thời điểm ôn, thời gian trả lời, đáp án sai.',
+    notUsed: 'Không dùng: email, tên, nội dung từ vựng / câu, bài đọc của bạn.',
+    download: 'Tải lịch sử ôn của tôi',
+    downloadJson: 'JSON',
+    downloadCsv: 'CSV (Excel)',
+    downloadFailed: 'Không tải được lịch sử ôn: {{message}}',
+    downloadEmpty: 'Bạn chưa có lượt ôn nào.',
+    learnMore: 'Tìm hiểu thêm về lịch ôn thông minh',
+    saved_on: 'Đã bật lịch ôn thông minh.',
+    saved_off: 'Đã tắt lịch ôn thông minh.',
+  },
+  progress: {
+    title: 'Lịch ôn thông minh',
+    count: 'Đã ôn {{count}}/{{threshold}} lượt để mở lịch ôn riêng',
+    collecting: 'Đang thu thập dữ liệu — mỗi lần chấm thẻ ở tab Học được tính. Quiz và Chính tả không tính.',
+    reached:
+      'Bạn đã đủ {{threshold}} lượt. Dữ liệu của bạn sẵn sàng cho lịch ôn riêng; tính năng này sẽ được bật trong một bản cập nhật sau.',
+    off: 'Bạn đang tắt lịch ôn thông minh trong Cài đặt.',
+    loadFailed: 'Chưa tải được tiến độ.',
+    learnMore: 'Tìm hiểu thêm',
+  },
+  page: {
+    title: 'Về lịch ôn thông minh',
+    description: 'App xếp lịch ôn thế nào, dữ liệu nào được thu thập và bạn kiểm soát nó ra sao.',
+    whatsNewTitle: 'Có gì mới',
+    whatsNew: [
+      'Lịch ôn thông minh: bắt đầu thu thập dữ liệu (đã ẩn danh) để cải thiện lịch ôn. Bật/tắt trong Cài đặt.',
+      'Collocations: 6 loại — Phrasal Verbs, Prepositional Verbs, Phrasal-prepositional Verbs, Adjective + Preposition, Noun + Preposition, Verb + Noun.',
+      'Đọc & ghi chú: tách "Câu / đoạn ngắn" và "Bài đọc dài", có ô để bạn tự dịch.',
+    ],
+    howTitle: 'Lịch ôn hiện nay xếp thế nào?',
+    how: 'App dùng FSRS — thuật toán lặp lại ngắt quãng mã nguồn mở (cũng dùng trong Anki). Với mỗi thẻ, FSRS ước lượng khả năng bạn còn nhớ theo thời gian và hẹn ôn lại đúng lúc khả năng đó giảm còn khoảng 90%. Hiện mọi người dùng chung bộ tham số mặc định của FSRS (được tối ưu trên hàng trăm triệu lượt ôn).',
+    personalTitle: 'Lịch ôn riêng cho từng người',
+    personal:
+      'Trí nhớ mỗi người mỗi khác. Khi bạn có khoảng {{threshold}} lượt chấm thẻ ở tab Học, có thể tinh chỉnh bộ tham số FSRS theo lịch sử ôn của riêng bạn để dự đoán chính xác hơn lúc bạn sắp quên — ôn ít hơn mà vẫn nhớ. Tham số mới chỉ được áp dụng nếu dự đoán tốt hơn bộ mặc định.',
+    statusTitle: 'Trạng thái hiện tại',
+    status:
+      'Đang THU THẬP dữ liệu. Lịch ôn riêng cho từng người CHƯA được bật — bạn vẫn đang dùng bộ tham số mặc định.',
+    dataTitle: 'Dữ liệu nào được thu thập?',
+    dataUsed: [
+      'Điểm bạn tự chấm (Quên / Khó / Tốt / Dễ), chiều học (Anh→Việt hay Việt→Anh) và thời điểm ôn.',
+      'Thời gian trả lời mỗi thẻ / câu hỏi.',
+      'Đáp án sai bạn đã chọn ở Quiz hoặc đã gõ ở Chính tả.',
+      'Một mã ngẫu nhiên cho mỗi lần mở app, để biết các lượt ôn nào thuộc cùng một buổi học.',
+    ],
+    privacyTitle: 'Ẩn danh và quyền của bạn',
+    privacy: [
+      'Khi phân tích, dữ liệu được ẩn danh: không kèm email, tên, nội dung từ vựng / câu hay bài đọc của bạn.',
+      'Dữ liệu không được bán hay gửi cho bên thứ ba.',
+      'Tắt "Lịch ôn thông minh" trong Cài đặt: app ngừng ghi thời gian trả lời / đáp án sai và loại bạn khỏi mọi lần phân tích. Lượt ôn vẫn được ghi để tính chuỗi ngày học như trước.',
+      'Bạn tải được toàn bộ lịch sử ôn của mình trong Cài đặt → Lịch ôn thông minh.',
+    ],
+    openSettings: 'Mở Cài đặt ở tab Học (nút bánh răng) để bật/tắt hoặc tải dữ liệu.',
+  },
+  login: 'Mới: lịch ôn thông minh — app học từ lịch sử ôn (đã ẩn danh) để xếp lịch sát với trí nhớ của bạn hơn.',
+  admin: {
+    title: 'Dữ liệu FSRS',
+    hint: 'Chỉ tính lượt chấm ở tab Học của người đang bật lịch ôn thông minh. Số gộp, không lộ ai là ai.',
+    studyReviews: 'Tổng lượt chấm (tab Học)',
+    learners: 'Người có dữ liệu',
+    users400: 'Đạt ≥ 400 lượt',
+    users1000: 'Đạt ≥ 1000 lượt (đủ để tinh chỉnh riêng)',
+    optedOut: 'Đã tắt lịch ôn thông minh',
+  },
+}

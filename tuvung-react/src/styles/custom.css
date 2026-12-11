@@ -1,0 +1,818 @@
+/* ============================================================
+   CSS của các thành phần ĐẶC THÙ của app — những thứ không có trong shadcn/ui nên tự dựng:
+   khung shell/main, thanh điều hướng (rail + bottom nav + bảng "Khác"), tấm flashcard lật,
+   nút chấm điểm, biểu đồ hoạt động 7 ngày, thanh mức thuộc, lưới ký hiệu IPA.
+
+   Mọi thứ khác (nút, ô nhập, thẻ, hộp thoại, bảng…) dùng component trong src/components/ui và
+   class Tailwind — KHÔNG thêm rule mới vào đây cho các thứ đó.
+
+   File này được nạp vào layer `custom` (xem globals.css), nằm dưới `utilities`, nên class
+   Tailwind đặt trên phần tử luôn thắng rule ở đây. Bảng màu (--ink, --gold, --text…) khai báo
+   trong globals.css.
+   ============================================================ */
+
+/* Phản hồi "vừa bấm" cho tab điều hướng và nút chấm điểm (Button của shadcn tự có sẵn). */
+.rail-tab,
+.grade-btn {
+  transition:
+    transform 0.1s ease,
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.rail-tab:active,
+.grade-btn:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-tab,
+  .grade-btn {
+    transition: none;
+  }
+  .rail-tab:active,
+  .grade-btn:active {
+    transform: none;
+  }
+}
+
+/* ---------- App shell ---------- */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.railwrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.rail {
+  width: 88px;
+  background: var(--ink-panel);
+  border-right: 1px solid var(--ink-border);
+  display: flex;
+  flex-direction: column;
+  /* padding-left cộng thêm safe-area-inset-left — rail nằm sát mép trái, cần né notch khi máy
+     xoay ngang (landscape) và notch rơi vào cạnh trái/phải thay vì cạnh trên. */
+  padding: 18px 0 18px env(safe-area-inset-left);
+  height: 100vh;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  /* Máy màn hình thấp (điện thoại xoay ngang) mà vẫn ở layout desktop (rộng hơn 720px) thì 8 tab
+     + logo + nút đăng xuất theo chiều dọc dễ cao hơn cả viewport — trước đây bị tràn ra ngoài mà
+     không cuộn được. Cho cuộn dọc riêng bên trong rail để luôn thấy hết mọi tab. */
+  overflow-y: auto;
+}
+.rail-logo {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 24px;
+}
+.rail-tab {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 14px 4px;
+  margin: 2px 0 2px 10px;
+  border-radius: 10px 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.02em;
+}
+.rail-tab .ic {
+  font-size: 19px;
+  line-height: 1;
+}
+.rail-tab-icwrap {
+  position: relative;
+  display: inline-flex;
+}
+.rail-tab.active {
+  background: var(--paper);
+  color: var(--ink-fixed);
+  margin-left: 2px;
+  box-shadow: -2px 0 0 var(--gold) inset;
+}
+.rail-tab:not(.active):hover {
+  color: var(--text);
+  background: var(--ink-panel-2);
+  margin-left: 2px;
+}
+/* Tên app đầy đủ và tiêu đề nhóm mục chỉ có ở thanh bên rộng (≥ 1100px, khối @media bên dưới). */
+.rail-logo-full,
+.rail-section {
+  display: none;
+}
+
+/* Trên máy tính: khối "Khác" và nút mở nó không tồn tại về mặt hiển thị — `display: contents`
+   làm các tab phụ + rail-bottom xếp thẳng vào cột của rail như thể không có khối bọc. Bố cục
+   thanh dưới đáy + bảng "Khác" cho điện thoại nằm trong @media (max-width: 720px) cuối file. */
+.rail-more {
+  display: contents;
+}
+.rail-more-btn,
+.rail-backdrop,
+.rail-bottom-label {
+  display: none;
+}
+.rail-bottom {
+  order: 99;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+.rail-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--brick-strong);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink-panel);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  padding: 28px calc(30px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom))
+    calc(30px + env(safe-area-inset-left));
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard {
+    transition: none;
+  }
+}
+.flashcard-stage {
+  perspective: 1400px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+}
+.flashcard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5/6;
+  max-height: 440px;
+  /* Điện thoại thấp / có dải thông báo phía trên: thu thẻ lại để nút "Xem đáp án" và 4 nút chấm
+     LUÔN nằm trong màn hình, không phải cuộn sau mỗi thẻ. 390px ≈ phần còn lại của màn hình
+     (tiêu đề, mục tiêu ngày, thanh tiến độ, nút chấm + gợi ý vuốt, thanh điều hướng). */
+  max-height: min(440px, max(220px, calc(100dvh - 390px)));
+  cursor: pointer;
+  transform-style: preserve-3d;
+  /* transform + transition giờ đặt qua inline style trong StudyPanel.jsx (lật + vuốt kéo dùng
+     CHUNG 1 giá trị transform, để kết hợp translateX(vuốt) với rotateY(lật) trên cùng 1 phần tử
+     — inline luôn thắng rule ở đây, giữ khai báo dưới đây chỉ để có giá trị ban đầu hợp lý nếu
+     JS chưa kịp set). touch-action:pan-y — nhường cuộn dọc trang cho trình duyệt, nhưng giữ vuốt
+     NGANG cho JS xử lý (không để trình duyệt hiểu nhầm thành cử chỉ "back" trên Safari/Chrome di động). */
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  touch-action: pan-y;
+}
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+.flashcard.fly-again,
+.flashcard.fly-good {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard.fly-again,
+  .flashcard.fly-good {
+    transition: opacity 0.01s;
+  }
+}
+.fc-swipe-badge {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.fc-swipe-badge.fc-swipe-again {
+  left: 14px;
+  color: #fff;
+  background: var(--brick-strong);
+  transform: rotate(-8deg);
+}
+.fc-swipe-badge.fc-swipe-good {
+  right: 14px;
+  color: #0f1b28;
+  background: var(--sage);
+  transform: rotate(8deg);
+}
+.fc-face {
+  /* Flashcard luôn giữ giao diện "tấm giấy paper" cố định, không đổi theo theme app — dùng
+     --ink-fixed (không phải --ink) cho chữ để luôn tương phản tốt với --paper dù app đang ở
+     theme nào. */
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink-fixed);
+  border: 1px solid #d9cfae;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.fc-notch {
+  height: 16px;
+  background:
+    radial-gradient(circle at 20px 0, transparent 8px, var(--paper) 8.5px) top left / 40px 16px repeat-x,
+    var(--ink-fixed);
+}
+.fc-face-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+}
+.fc-deck-tag {
+  position: absolute;
+  /* Cùng đường giữa với nhãn chiều học (top 26 + cao ~21px) và nút cờ — trước đây lệch lên ~4px. */
+  top: 30px;
+  line-height: 13px;
+  left: 26px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* #8a7d5c chỉ đạt ~3.6:1 trên nền --paper — không đủ 4.5:1 cho chữ thường (WCAG AA);
+     #6e6244 giữ đúng tông nâu vàng cổ điển nhưng đậm hơn, đạt ~5.3:1. */
+  color: #6e6244;
+  font-weight: 700;
+  /* Tên chủ đề dài bị cắt bằng "…" thay vì đè lên nhãn chiều học ở giữa thẻ. */
+  max-width: calc(50% - 76px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-word {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.15;
+  word-break: break-word;
+}
+.fc-ipa {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: #6e6244;
+  margin-top: 10px;
+}
+.fc-pos {
+  font-size: 13px;
+  font-style: italic;
+  color: #6e6244;
+  margin-top: 4px;
+}
+.fc-speak {
+  margin-top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d9cfae;
+  background: #fff;
+  color: var(--ink-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.fc-flag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d9cfae;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  /* 0.55 trông như nút bị vô hiệu hoá; 0.75 vẫn nhẹ hơn khi đã gắn cờ (1) mà nhìn ra bấm được. */
+  opacity: 0.75;
+}
+.fc-flag:hover,
+.fc-flag[aria-pressed='true'] {
+  opacity: 1;
+}
+/* #a89b74 chỉ đạt ~2.45:1 trên nền --paper (fail rõ) — đổi sang #6e6244 (~5.3:1) như fc-ipa. */
+.fc-hint {
+  position: absolute;
+  bottom: 22px;
+  font-size: 11px;
+  color: #6e6244;
+  letter-spacing: 0.04em;
+}
+.fc-back {
+  transform: rotateY(180deg);
+}
+.fc-meaning {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fc-back-prompt {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #5b5238;
+  margin-bottom: 10px;
+}
+.fc-meaning-front {
+  font-size: 28px;
+}
+/* Định nghĩa Anh–Anh có thể dài (tới 1000 ký tự) mà mặt thẻ có chiều cao cố định, overflow
+   hidden → cắt ở 3 dòng để không đẩy câu ví dụ ra khỏi thẻ; xem đủ ở danh sách Từ vựng. */
+.fc-meaning-en {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 8px;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.fc-example {
+  font-size: 14px;
+  color: #5b5238;
+  margin-top: 14px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.fc-direction-tag {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  /* #6a8a72 chỉ đạt ~3.35:1 trên nền #eaf2ec — #4a6e53 đậm hơn, đạt ~5:1 (WCAG AA). */
+  color: #4a6e53;
+  background: #eaf2ec;
+  border: 1px solid #cfe3d4;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.grade-btn {
+  flex: 1;
+  padding: 13px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--ink-border);
+  background: var(--ink-panel-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+.grade-btn .lbl {
+  font-size: 12px;
+}
+.grade-btn .interval {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.grade-btn.again {
+  border-color: #5a3438;
+}
+.grade-btn.again:hover {
+  background: var(--brick-strong);
+  color: #fff;
+}
+.grade-btn.hard:hover {
+  background: #8a6a3a;
+  color: #fff;
+}
+.grade-btn.good:hover {
+  background: var(--sage);
+  color: #0f1b28;
+}
+.grade-btn.easy:hover {
+  background: var(--gold);
+  color: var(--ink-fixed);
+}
+.ipa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.ipa-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--ink-border);
+  background: var(--ink-panel-2);
+  color: var(--text);
+}
+.ipa-cell:hover {
+  border-color: var(--gold);
+}
+.ipa-symbol {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+}
+.ipa-example {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.activity-chart {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 120px;
+}
+.activity-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+.activity-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 26px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.activity-bar-fill {
+  width: 100%;
+  min-height: 3px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
+}
+.activity-count {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-top: 6px;
+  height: 13px;
+}
+.activity-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.mastery-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.mastery-seg {
+  transition: flex 0.4s ease;
+}
+.mastery-mastered {
+  background: var(--sage);
+}
+.mastery-learning {
+  background: var(--gold);
+}
+.mastery-new {
+  background: var(--ink-border);
+}
+.mastery-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.mastery-legend .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* ---------- Mobile ---------- */
+/* ---------- Máy tính ----------
+   • 721–1099px (cửa sổ hẹp, máy tính bảng ngang): rail hẹp chỉ có icon + nhãn nhỏ, nén lại để 12 mục
+     + cụm nút dưới vừa chiều cao màn hình laptop mà không phải cuộn.
+   • ≥ 1100px: thanh bên rộng kiểu ứng dụng máy tính — icon + nhãn trên 1 dòng, chia nhóm, tên app
+     đầy đủ; vùng nội dung rộng hơn và canh giữa thay vì dồn sát trái để trống nửa màn hình. */
+@media (min-width: 721px) and (max-width: 1099px) {
+  .rail {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .rail-logo {
+    margin-bottom: 10px;
+  }
+  .rail-tab {
+    padding: 8px 4px;
+    gap: 3px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+  }
+  .rail-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px 0;
+  }
+}
+@media (min-width: 1100px) {
+  .rail {
+    width: 236px;
+    padding: 18px 12px 14px calc(12px + env(safe-area-inset-left));
+  }
+  .rail-logo {
+    text-align: left;
+    padding: 2px 12px 0;
+    margin-bottom: 14px;
+    font-size: 22px;
+  }
+  .rail-logo-short {
+    display: none;
+  }
+  .rail-logo-full {
+    display: inline;
+  }
+  .rail-section {
+    display: block;
+    padding: 14px 12px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .rail-tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 9px 12px;
+    margin: 1px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-align: left;
+  }
+  .rail-tab.active {
+    margin-left: 0;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .rail-tab:not(.active):hover {
+    margin-left: 0;
+  }
+  .rail-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 12px 4px 0;
+    margin-top: auto;
+    border-top: 1px solid var(--ink-border);
+  }
+  /* Đủ chỗ → "Tài khoản" và "Đăng xuất" hiện cả chữ, không bắt người dùng đoán icon. */
+  .rail-bottom-label {
+    display: inline;
+  }
+  .main {
+    max-width: none;
+    /* Đáy 32px (điện thoại cần 60px để né thanh điều hướng dưới — máy tính thì không): màn Học vừa
+       trọn laptop 768px, không sinh thanh cuộn chỉ vì khoảng đệm. */
+    padding: 32px calc(40px + env(safe-area-inset-right)) 32px 40px;
+  }
+  /* Nội dung canh giữa trong phần còn lại của màn hình, rộng tối đa 1120px (đủ cho bố cục 2–3 cột
+     mà dòng chữ không dài quá mức dễ đọc). */
+  .main > * {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+}
+
+/* Màn hình máy tính THẤP (laptop 768px, cửa sổ không phóng to): nén thanh điều hướng để mọi mục và
+   cụm nút dưới cùng vẫn nằm trọn trong chiều cao, không phải cuộn mới thấy "Đăng xuất". */
+@media (min-width: 1100px) and (max-height: 820px) {
+  .rail {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  .rail-logo {
+    margin-bottom: 6px;
+  }
+  .rail-section {
+    padding: 9px 12px 4px;
+  }
+  .rail-tab {
+    padding: 7px 12px;
+  }
+  .rail-bottom {
+    padding-top: 8px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1099px) and (max-height: 820px) {
+  .rail-logo {
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+  .rail-tab {
+    padding: 5px 4px;
+    gap: 2px;
+    font-size: 10.5px;
+  }
+  .rail-tab .ic {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    flex-direction: column;
+  }
+  /* ---- Điều hướng trên điện thoại: thanh DƯỚI ĐÁY + bảng "Khác" ----
+     Trước đây là 1 hàng 11 icon cuộn ngang ở trên cùng: phải với tay lên đỉnh màn hình, chỉ có
+     icon không nhãn, và hơn nửa số mục nằm khuất ngoài mép phải. Giờ 4 mục dùng hằng ngày nằm cố
+     định dưới đáy (vừa tầm ngón cái khi cầm máy 1 tay), có nhãn chữ; các mục còn lại + Tài
+     khoản/Giao diện/Đăng xuất nằm trong bảng "Khác" dạng lưới, cũng có nhãn. */
+  .rail {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: stretch;
+    /* safe-area-inset-bottom: né thanh home-indicator của iPhone. */
+    padding: 6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))
+      calc(6px + env(safe-area-inset-left));
+    overflow: visible;
+    border-right: none;
+    border-top: 1px solid var(--ink-border);
+    /* Dưới hộp thoại/toast (z-50 trở lên) để thanh điều hướng không đè lên Dialog. */
+    z-index: 40;
+  }
+  .rail-logo {
+    display: none;
+  }
+  .rail-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    /* Cao hơn mức 44px tối thiểu cho ngón tay, đủ chỗ cho icon + nhãn. */
+    min-height: 52px;
+    margin: 0 2px;
+    border-radius: 10px;
+    padding: 6px 2px;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+  }
+  .rail-tab .ic {
+    font-size: 20px;
+  }
+  .rail-tab.active,
+  .rail-tab:not(.active):hover {
+    margin-left: 2px;
+  }
+  .rail-tab.active {
+    box-shadow: 0 2px 0 var(--gold) inset;
+  }
+  .rail-more-btn {
+    display: flex;
+    order: 98;
+  }
+  .rail-more {
+    display: none;
+    position: fixed;
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-height: 70dvh;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--ink-panel);
+    border: 1px solid var(--ink-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+  .rail.more-open .rail-more {
+    display: grid;
+  }
+  .rail-more .rail-tab {
+    min-height: 64px;
+    margin: 0;
+  }
+  .rail-more .rail-tab.active {
+    box-shadow: 0 0 0 1px var(--gold) inset;
+  }
+  .rail-more .rail-bottom {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 6px 0 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--ink-border);
+  }
+  .rail-bottom-label {
+    display: inline;
+  }
+  .rail-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 39;
+  }
+  /* Chừa chỗ cho thanh dưới đáy; phía trên né notch khi cài làm PWA full-screen. */
+  .main {
+    padding: calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+      calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+  .flashcard-stage {
+    max-width: 100%;
+  }
+  .fc-word {
+    font-size: 30px;
+  }
+}
+
+/* ---------- Kích thước vùng chạm tối thiểu cho thiết bị cảm ứng ----------
+   Dùng (hover: none) and (pointer: coarse) thay vì bám theo bề rộng màn hình — đúng đối tượng
+   hơn: 1 máy tính bảng lớn (rộng hơn 720px, vẫn chạm bằng ngón tay) cũng cần vùng chạm đủ lớn,
+   trong khi cửa sổ trình duyệt desktop thu nhỏ (dùng chuột) thì không cần, dù cùng bề rộng. Vài
+   nút icon-only (cờ đánh dấu khó nhớ, ẩn/hiện mật khẩu) trước đây chỉ 30x32px — hơi nhỏ hơn mức
+   44x44px khuyến nghị cho ngón tay (WCAG 2.5.5 / Apple HIG). */
+@media (hover: none) and (pointer: coarse) {
+  .fc-flag {
+    width: 44px;
+    height: 44px;
+    top: 14px;
+    right: 14px;
+  }
+  .fc-speak {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Ở giao diện sáng, nền "giấy" của tab đang chọn trùng màu nền thanh điều hướng → gần như không
+   thấy tab nào đang chọn. Dùng nền vàng nhạt để phân biệt rõ. */
+:root[data-theme='light'] .rail-tab.active {
+  background: rgba(201, 161, 94, 0.28);
+}

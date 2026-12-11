@@ -1,0 +1,27 @@
+export default {
+  title: 'Keyboard shortcuts',
+  description: "Use the keyboard to study faster. Shortcuts are turned off while you're typing in a text field.",
+  open: 'Keyboard shortcuts',
+  then: 'then',
+  or: 'or',
+  groups: {
+    global: 'Everywhere',
+    navigation: 'Go to',
+    study: 'Study',
+    quiz: 'Quiz · IPA · 12 Tenses',
+    spelling: 'Spelling',
+  },
+  actions: {
+    help: 'Open this list',
+    search: 'Jump to the search box',
+    closeDialog: 'Close a dialog',
+    flip: 'Flip the card',
+    grade: 'Grade Again / Hard / Good / Easy',
+    gradeArrows: 'Grade Again / Good',
+    hard: 'Mark as hard to remember',
+    speak: 'Play pronunciation',
+    answer: 'Choose an answer',
+    next: 'Next question',
+    spellingCheck: 'Check, then go to the next word',
+  },
+}

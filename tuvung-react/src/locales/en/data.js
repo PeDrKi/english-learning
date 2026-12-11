@@ -1,0 +1,57 @@
+// Toasts from DataContext and PhrasesContext.
+export default {
+  offlineSaved: "You're offline — results are saved on this device and will sync automatically.",
+  load: {
+    decksFailed: "Couldn't load subtopics: {{message}}",
+    wordsFailed: "Couldn't load vocabulary: {{message}}",
+  },
+  deck: {
+    createFailed: "Couldn't create subtopic: {{message}}",
+    created: 'Created subtopic "{{name}}".',
+    groupCreateFailed: "Couldn't create group subtopic: {{message}}",
+    groupCreated: 'Created subtopic "{{name}}" for the group.',
+    renameFailed: "Couldn't rename: {{message}}",
+  },
+  chapter: {
+    createFailed: "Couldn't create topic: {{message}}",
+    created: 'Created topic "{{name}}".',
+    renameFailed: "Couldn't rename topic: {{message}}",
+    deleteFailed: "Couldn't delete topic: {{message}}",
+    deleted: 'Deleted topic "{{name}}". Its subtopics are kept.',
+    moveFailed: "Couldn't move subtopic into topic: {{message}}",
+  },
+  deleteFailed: "Couldn't delete: {{message}}",
+  word: {
+    saveFailed: "Couldn't save: {{message}}",
+    saved: 'Saved "{{word}}".',
+    updateFailed: "Couldn't update: {{message}}",
+    progressFailed: "Couldn't update study progress: {{message}}",
+  },
+  import: {
+    deckCreateFailed: "Couldn't create subtopics during import: {{message}}",
+    wordsFailed: "Couldn't import words: {{message}}",
+  },
+  bulkAddFailed: "Couldn't add the words: {{message}}",
+  phrases: {
+    gradeFailed: "Couldn't save your phrase review: {{message}}",
+    loadFailed: "Couldn't load phrases: {{message}}",
+    saveFailed: "Couldn't save phrase: {{message}}",
+    saved: 'Phrase saved.',
+    updateFailed: "Couldn't update phrase: {{message}}",
+    updated: 'Updated.',
+    deleteFailed: "Couldn't delete phrase: {{message}}",
+    deleted: 'Phrase deleted.',
+  },
+  collocations: {
+    gradeFailed: "Couldn't save your review: {{message}}",
+    loadFailed: "Couldn't load collocations: {{message}}",
+    saveFailed: "Couldn't save the collocation: {{message}}",
+    saved: 'Collocation saved.',
+    savedMany_one: 'Added {{count}} collocation.',
+    savedMany_other: 'Added {{count}} collocations.',
+    updateFailed: "Couldn't update the collocation: {{message}}",
+    updated: 'Updated.',
+    deleteFailed: "Couldn't delete the collocation: {{message}}",
+    deleted: 'Collocation deleted.',
+  },
+}

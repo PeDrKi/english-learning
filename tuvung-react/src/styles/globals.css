@@ -1,0 +1,244 @@
+/* ============================================================
+   Điểm vào CSS của app — Tailwind v4 + token màu của shadcn/ui.
+
+   Thứ tự layer (layer đứng sau thắng layer đứng trước):
+     theme → base (preflight của Tailwind + nền tảng của app) → custom → components → utilities
+
+   `custom` (custom.css) là CSS của vài thành phần đặc thù không có trong shadcn/ui (flashcard,
+   thanh điều hướng…). Nó nằm DƯỚI utilities để class Tailwind đặt trên phần tử luôn thắng.
+   Lưu ý: trong layer, rule có !important ở layer TRƯỚC lại thắng layer sau — đừng dùng
+   !important trong custom.css.
+   ============================================================ */
+@layer theme, base, custom, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
+@import './custom.css' layer(custom);
+@import './motion.css';
+
+/* App đổi giao diện bằng thuộc tính data-theme trên <html> (xem ThemeContext + public/theme-init.js);
+   không có thuộc tính = tối (mặc định). Biến thể `dark:` của Tailwind bám theo đúng quy ước đó. */
+@custom-variant dark (&:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *));
+
+/* ---- Bảng màu gốc của app ----
+   Token shadcn bên dưới và custom.css đều lấy màu từ đây. Mặc định (:root) là giao diện TỐI.
+   • --ink-fixed, --paper, --gold, --sage: KHÔNG đổi theo giao diện — dùng làm nền (fill) hoặc cho
+     tấm flashcard "giấy" luôn giữ nguyên màu.
+   • --gold-text / --sage-text / --brick-text: bản dùng làm CHỮ, đậm hơn ở giao diện sáng để đạt
+     tương phản ≥ 4.5:1 (WCAG AA). */
+:root {
+  --ink: #14213d;
+  --ink-panel: #1c2a4d;
+  --ink-panel-2: #233257;
+  --ink-border: #324067;
+  --ink-fixed: #14213d;
+  --paper: #f6f1e4;
+  --paper-2: #ede5d0;
+  --gold: #c9a15e;
+  --gold-bright: #e0bc7e;
+  --gold-text: #e0bc7e;
+  --text: #ede7d9;
+  --text-dim: #9aa5c1;
+  --sage: #6fa98a;
+  --sage-text: #6fa98a;
+  --brick: #c1666b; /* ~4:1 — đủ cho viền/icon (cần 3:1), không đủ cho chữ */
+  --brick-text: #e08890;
+  --brick-strong: #ae4d53; /* nền đỏ để chữ trắng lên trên đạt ≥ 4.5:1 */
+  --radius: 14px;
+}
+:root[data-theme='light'] {
+  --ink: #ede5d0; /* nền trang */
+  --ink-panel: #f6f1e4; /* nền thẻ */
+  --ink-panel-2: #fffdf8; /* nền ô nhập / hàng nổi */
+  --ink-border: #ded2ae;
+  --text: #14213d;
+  --text-dim: #555e71;
+  --gold-text: #7a5817;
+  --sage-text: #2f6349;
+  --brick-text: #a8353c;
+}
+
+/* ---- Token màu shadcn/ui, lấy từ bảng màu sẵn có của app ----
+   Mặc định (:root) là giao diện TỐI: nền mực navy, chữ kem, nhấn vàng đồng. */
+:root {
+  --background: #14213d;
+  --foreground: #ede7d9;
+  --card: #1c2a4d;
+  --card-foreground: #ede7d9;
+  --popover: #1c2a4d;
+  --popover-foreground: #ede7d9;
+  --primary: #c9a15e;
+  --primary-foreground: #14213d; /* chữ mực navy trên nền vàng — ≥ 4.5:1 */
+  --secondary: #233257;
+  --secondary-foreground: #ede7d9;
+  --muted: #233257;
+  --muted-foreground: #9aa5c1;
+  --accent: #2b3b66;
+  --accent-foreground: #ede7d9;
+  --destructive: #ae4d53; /* nền đỏ gạch đậm: chữ trắng lên trên đạt ≥ 4.5:1 */
+  --destructive-foreground: #e08890; /* chữ đỏ gạch trên nền tối */
+  --success: #6fa98a;
+  --border: #324067;
+  --input: #324067;
+  --ring: #c9a15e;
+  --chart-1: #c9a15e;
+  --chart-2: #6fa98a;
+  --chart-3: #7a93c9;
+  --chart-4: #c1666b;
+  --chart-5: #b08bc9;
+}
+:root[data-theme='light'] {
+  --background: #ede5d0;
+  --foreground: #14213d;
+  --card: #f6f1e4;
+  --card-foreground: #14213d;
+  --popover: #fffdf8;
+  --popover-foreground: #14213d;
+  --primary: #c9a15e;
+  --primary-foreground: #14213d;
+  --secondary: #fffdf8;
+  --secondary-foreground: #14213d;
+  --muted: #e6dcc0;
+  /* 4,76:1 trên nền --muted (#e6dcc0) và 6,03:1 trên nền trang — giá trị cũ (#5b6478) chỉ đạt
+     4,34:1 trên --muted, tức nhãn tab CHƯA chọn (Thêm từ, IPA, 12 Thì) không đạt chuẩn 4,5:1. */
+  --muted-foreground: #555e71;
+  --accent: #e9dcb6;
+  --accent-foreground: #14213d;
+  --destructive: #a8353c;
+  --destructive-foreground: #a8353c;
+  --success: #2f6349;
+  --border: #ded2ae;
+  --input: #cfc198;
+  --ring: #7a5817;
+  --chart-1: #a8803a;
+  --chart-2: #2f6349;
+  --chart-3: #4a65a3;
+  --chart-4: #a8353c;
+  --chart-5: #7c5a99;
+}
+
+/* Nối token vào Tailwind: bg-background, text-muted-foreground, border-border, rounded-lg… */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  /* Bản dùng làm CHỮ của vàng/xanh — đậm hơn ở giao diện sáng để đạt ≥ 4.5:1 (xem bảng màu gốc ở trên). */
+  --color-success-text: var(--sage-text);
+  --color-gold-text: var(--gold-text);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* Màu "giấy" và "mực" cố định của flashcard — không đổi theo giao diện sáng/tối. */
+  --color-paper: #f6f1e4;
+  --color-ink: #14213d;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  /* Preflight đặt line-height 1.5 cho cả trang; CSS cũ được viết với line-height mặc định của
+     trình duyệt, nên giữ `normal` để các màn chưa chuyển không bị giãn dòng. Class chữ của
+     Tailwind (text-sm, text-base…) tự mang line-height riêng nên component mới không bị ảnh hưởng. */
+  html {
+    line-height: normal;
+  }
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  a {
+    color: var(--gold-text);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 8px;
+  }
+  /* Viền lấy nét bàn phím cho phần tử tự dựng (component shadcn tự có ring riêng và đặt
+     outline-none). --gold-text thay vì --gold: ở giao diện sáng --gold chỉ ~2:1, không đủ 3:1. */
+  :focus-visible {
+    outline: 2px solid var(--gold-text);
+    outline-offset: 2px;
+  }
+  /* Con trực tiếp của lưới (`grid`) mặc định KHÔNG co nhỏ hơn nội dung (min-width: auto) — một dòng
+     có chữ/nút không ngắt được sẽ đẩy cả trang rộng hơn màn hình điện thoại. Cho phép co ở mọi lưới. */
+  .grid > * {
+    min-width: 0;
+  }
+  /* Preflight đặt cursor mặc định cho nút; app này dùng con trỏ tay cho mọi thứ bấm được. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* Vùng chạm tối thiểu 44px cho ngón tay trên thiết bị cảm ứng (WCAG 2.5.5 / Apple HIG) — áp cho
+   mọi điều khiển shadcn mà không phải nhớ thêm class ở từng nơi dùng. */
+@media (hover: none) and (pointer: coarse) {
+  [data-slot='button'],
+  [data-slot='input'],
+  [data-slot='native-select'],
+  [data-slot='tabs-trigger'] {
+    min-height: 44px;
+  }
+  [data-slot='button'][data-size='icon'],
+  [data-slot='button'][data-size='icon-sm'] {
+    min-width: 44px;
+  }
+}

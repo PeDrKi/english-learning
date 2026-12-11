@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Chặn render, chạy trước cả React: đọc lựa chọn Sáng/Tối/Theo-hệ-thống đã lưu (hoặc màu hệ
+         điều hành nếu chưa chọn gì) rồi gắn data-theme lên <html> NGAY, để CSS tô đúng màu ngay
+         từ khung hình đầu tiên — tránh nhấp nháy (FOUC): hiện tối 1 nháy rồi mới đổi sang sáng
+         (hoặc ngược lại) nếu để React tự làm việc này sau khi đã mount. Xem thêm
+         src/contexts/ThemeContext.jsx (đọc/ghi cùng key 'tuvung-theme', tiếp quản từ đây trở đi). -->
+    <!-- Đặt ở file riêng (public/theme-init.js) thay vì viết inline: nhờ vậy trang không có đoạn
+         script inline nào, và Content-Security-Policy `script-src 'self'` (xem render.yaml) chặn
+         được mọi script lạ bị chèn vào trang. KHÔNG thêm async/defer — phải chạy trước khi vẽ. -->
+    <script src="/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Từ Vựng — Học từ vựng tiếng Anh</title>
+    <meta name="theme-color" content="#14213D" />
+    <meta name="description" content="Lưu trữ và học từ vựng tiếng Anh với flashcard SRS và quiz" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/pwa-192.png" type="image/png" sizes="192x192" />
+    <!-- iOS bỏ qua icon SVG cho "Thêm vào MH chính" — cần PNG 180x180 riêng (apple-touch-icon.png,
+         tạo từ icon.svg, xem scripts/rasterize-icons.mjs) mới hiện đúng icon thay vì chụp ảnh
+         màn hình. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Các thẻ meta riêng cho iOS: Safari không tự đọc "display: standalone" trong manifest.json
+         như Android/Chrome — cần khai báo lại thủ công để khi "Thêm vào MH chính" app mở full-
+         screen (ẩn thanh địa chỉ Safari) thay vì mở trong tab trình duyệt bình thường. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Từ Vựng" />
+    <!-- Font (Fraunces/Inter/IBM Plex Mono) giờ được tự host qua @fontsource, import trong
+         src/main.jsx — không còn <link> tới fonts.googleapis.com/fonts.gstatic.com nữa. Lý do:
+         xem chú thích trong main.jsx (tài nguyên khác gốc không được Service Worker cache, tốn
+         thêm round-trip mạng). -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

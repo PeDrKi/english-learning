@@ -1,0 +1,60 @@
+// Trò "Ghép thẻ" (MatchPanel).
+export default {
+  title: 'Ghép thẻ',
+  description: 'Ghép từ tiếng Anh với nghĩa của nó — ghép đúng thì thẻ biến mất, chơi đến khi hết thẻ.',
+  setup: {
+    sourceLabel: 'Lấy từ',
+    sources: {
+      random: 'Tất cả (ngẫu nhiên)',
+      weak: 'Từ hay quên',
+      due: 'Đến hạn hôm nay',
+    },
+    modeLabel: 'Kiểu ghép',
+    modes: {
+      vi: 'Từ – nghĩa tiếng Việt',
+      en: 'Từ – nghĩa tiếng Anh',
+    },
+    totalLabel: 'Số cặp',
+    totalOption_other: '{{count}} cặp',
+    rounds_other: '{{count}} ván, mỗi ván tối đa 6 cặp',
+    available_other: '{{count}} từ phù hợp với lựa chọn này',
+  },
+  toast: {
+    notEnough_other: 'Cần ít nhất 2 từ phù hợp để chơi (hiện có {{count}}).',
+    notEnoughEn_other:
+      'Chỉ có {{count}} từ có nghĩa tiếng Anh — cần ít nhất 2. Thêm nghĩa tiếng Anh cho từ ở Sổ từ, hoặc chọn kiểu ghép nghĩa tiếng Việt.',
+    fewer_other: 'Chỉ có {{count}} từ phù hợp — chơi {{count}} cặp.',
+  },
+  play: {
+    round: 'Ván {{current}}/{{total}}',
+    left_other: 'Còn {{count}} cặp',
+    errors_other: '{{count}} lỗi',
+    time: 'Thời gian',
+    board: 'Bàn ghép thẻ',
+    wordTile: 'Từ: {{text}}',
+    meaningTile: 'Nghĩa: {{text}}',
+    announceCorrect: 'Đúng: {{word}} — {{meaning}}',
+    announceWrong: 'Chưa đúng, chọn lại.',
+    hint: 'Chạm một thẻ, rồi chạm thẻ ghép với nó. Bàn phím: Tab để di chuyển, Enter hoặc Space để chọn.',
+    quit: 'Dừng',
+  },
+  result: {
+    title: 'Hoàn thành!',
+    time: 'Thời gian: {{time}}',
+    errors_other: '{{count}} lỗi',
+    stars: 'Đạt {{count}}/3 sao',
+    best: 'Kỷ lục: {{time}}',
+    newBest: 'Kỷ lục mới!',
+    missedTitle_other: 'Các từ đã ghép sai ({{count}})',
+    correct: 'Nghĩa đúng: {{meaning}}',
+    chosen: 'Bạn đã ghép với: {{meaning}}',
+    again: 'Chơi lại',
+    againMissed: 'Chơi lại các từ sai',
+    settings: 'Đổi cài đặt',
+  },
+  empty: {
+    title: 'Chưa đủ từ để ghép',
+    description: 'Cần ít nhất 2 từ trong Sổ từ.',
+    action: 'Thêm từ',
+  },
+}

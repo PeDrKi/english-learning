@@ -1,0 +1,65 @@
+export default {
+  heading: 'Learn English<br/>vocabulary',
+  sessionEnded: {
+    expired: 'Your session has expired. Sign in again to continue — you’ll return to the page you were on.',
+    disabled:
+      'This account has been disabled, so you were signed out. Contact the app’s manager if you think this is a mistake.',
+  },
+  tabs: {
+    label: 'Sign in or sign up',
+    login: 'Sign in',
+    signup: 'Sign up',
+  },
+  fields: {
+    displayName: 'Display name (optional)',
+    email: 'Email',
+    password: 'Password',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    passwordHint_one: 'At least {{count}} character.',
+    passwordHint_other: 'At least {{count}} characters.',
+  },
+  submit: {
+    login: 'Sign in',
+    signup: 'Create account',
+    forgot: 'Send reset link',
+  },
+  submitBusy: {
+    login: 'Sign in — working…',
+    signup: 'Create account — working…',
+    forgot: 'Send reset link — working…',
+  },
+  forgot: {
+    link: 'Forgot password?',
+    title: 'Reset password',
+    intro: "Enter the email you signed up with and we'll send you a link to set a new password.",
+    sent: "If this email is registered, you'll get a password reset link within a few minutes. Check your spam folder too.",
+    backToLogin: '← Back to sign in',
+  },
+  reset: {
+    title: 'Set a new password',
+    newPassword: 'New password',
+    confirmPassword: 'Confirm password',
+    submit: 'Save new password',
+    submitBusy: 'Save new password — working…',
+    tooShort_one: 'Your password needs at least {{count}} character.',
+    tooShort_other: 'Your password needs at least {{count}} characters.',
+    mismatch: "The two passwords don't match.",
+    done: 'Password changed! Your other devices have been signed out to keep your account safe.',
+    enterApp: 'Open the app',
+    invalidLink: 'This password reset link is invalid — please request a new one.',
+  },
+  verify: {
+    title: 'Confirm your email',
+    sent: 'We sent a confirmation link to <b>{{email}}</b>. Open that email and click the link to activate your account.',
+    notVerified:
+      'The account <b>{{email}}</b> hasn’t been confirmed yet. Click the link in the email we sent, or send a new one.',
+    hint: 'Can’t find it? Check your Spam or Promotions folder. The link works for 24 hours and signs you straight in.',
+    resend: 'Resend confirmation email',
+    resendIn_one: 'Resend in {{count}} second',
+    resendIn_other: 'Resend in {{count}} seconds',
+    resent: 'Sent again. Check your inbox.',
+    backToLogin: '← Back to sign in',
+    done: 'Email confirmed. Welcome!',
+  },
+}

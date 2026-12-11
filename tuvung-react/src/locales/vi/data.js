@@ -1,0 +1,56 @@
+// Thông báo (toast) của DataContext và PhrasesContext.
+export default {
+  offlineSaved: 'Mất kết nối — kết quả được lưu trên máy, sẽ tự đồng bộ.',
+  load: {
+    decksFailed: 'Lỗi tải chủ đề con: {{message}}',
+    wordsFailed: 'Lỗi tải từ vựng: {{message}}',
+  },
+  deck: {
+    createFailed: 'Lỗi tạo chủ đề con: {{message}}',
+    created: 'Đã tạo chủ đề con "{{name}}".',
+    groupCreateFailed: 'Lỗi tạo chủ đề con của nhóm: {{message}}',
+    groupCreated: 'Đã tạo chủ đề con "{{name}}" cho nhóm.',
+    renameFailed: 'Lỗi đổi tên: {{message}}',
+  },
+  chapter: {
+    createFailed: 'Lỗi tạo chủ đề: {{message}}',
+    created: 'Đã tạo chủ đề "{{name}}".',
+    renameFailed: 'Lỗi đổi tên chủ đề: {{message}}',
+    deleteFailed: 'Lỗi xoá chủ đề: {{message}}',
+    deleted: 'Đã xoá chủ đề "{{name}}". Các chủ đề con trong đó vẫn còn nguyên.',
+    moveFailed: 'Lỗi xếp chủ đề con vào chủ đề: {{message}}',
+  },
+  deleteFailed: 'Lỗi xoá: {{message}}',
+  word: {
+    saveFailed: 'Lỗi lưu: {{message}}',
+    saved: 'Đã lưu "{{word}}".',
+    updateFailed: 'Lỗi cập nhật: {{message}}',
+    progressFailed: 'Lỗi cập nhật tiến trình học: {{message}}',
+  },
+  import: {
+    deckCreateFailed: 'Lỗi tạo chủ đề con khi nhập: {{message}}',
+    wordsFailed: 'Lỗi nhập từ: {{message}}',
+  },
+  bulkAddFailed: 'Lỗi thêm hàng loạt: {{message}}',
+  phrases: {
+    gradeFailed: 'Lỗi lưu kết quả ôn câu: {{message}}',
+    loadFailed: 'Lỗi tải câu giao tiếp: {{message}}',
+    saveFailed: 'Lỗi lưu câu giao tiếp: {{message}}',
+    saved: 'Đã lưu câu giao tiếp.',
+    updateFailed: 'Lỗi cập nhật câu giao tiếp: {{message}}',
+    updated: 'Đã cập nhật.',
+    deleteFailed: 'Lỗi xoá câu giao tiếp: {{message}}',
+    deleted: 'Đã xoá câu giao tiếp.',
+  },
+  collocations: {
+    gradeFailed: 'Lỗi lưu kết quả ôn: {{message}}',
+    loadFailed: 'Lỗi tải collocation: {{message}}',
+    saveFailed: 'Lỗi lưu collocation: {{message}}',
+    saved: 'Đã lưu collocation.',
+    savedMany_other: 'Đã thêm {{count}} collocation.',
+    updateFailed: 'Lỗi cập nhật collocation: {{message}}',
+    updated: 'Đã cập nhật.',
+    deleteFailed: 'Lỗi xoá collocation: {{message}}',
+    deleted: 'Đã xoá collocation.',
+  },
+}
